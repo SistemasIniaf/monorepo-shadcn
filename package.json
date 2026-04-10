@@ -5,9 +5,20 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
+    "dev:api": "turbo dev --filter=api",
+    "dev:client": "turbo dev --filter=client",
+    "dev:full": "pnpm db:up && pnpm dev",
     "lint": "turbo lint",
     "format": "turbo format",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "seed": "pnpm --filter=api seed",
+    "db:up": "docker-compose up -d",
+    "db:down": "docker-compose down",
+    "db:logs": "docker-compose logs -f postgres",
+    "db:pgadmin": "docker-compose logs -f pgadmin",
+    "db:restart": "docker-compose restart",
+    "db:reset": "docker-compose down -v && docker-compose up -d",
+    "db:ps": "docker-compose ps"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",
